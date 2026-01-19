@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG Store | Premium Imported Laptops</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables - Mobile App Theme */
+        :root {
+            --primary-blue: #2D9CDB;
+            --primary-dark: #1A7DB6;
+            --primary-light: #E3F2FD;
+            --app-white: #FFFFFF;
+            --app-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --text-light: #94A3B8;
+            --border-light: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.4s ease;
+            --header-height: 64px;
+            --sidebar-width: 280px;
+        }
+        
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--app-bg);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* App Container */
+        .app-container {
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* App Header */
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background-color: var(--app-white);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+        
+        .brand-tagline {
+            font-size: 12px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .menu-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--primary-light);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary-blue);
+            font-size: 22px;
+            transition: var(--transition-fast);
+        }
+        
+        .menu-toggle:active {
+            transform: scale(0.95);
+            background-color: rgba(45, 156, 219, 0.2);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: var(--header-height);
+            padding: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+            backdrop-filter: blur(2px);
+        }
+        
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--app-white);
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            transition: var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+        
+        .sidebar-header {
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-logo .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+        }
+        
+        .sidebar-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background-color: var(--primary-light);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary-blue);
+            font-size: 20px;
+            transition: var(--transition-fast);
+        }
+        
+        .sidebar-close:active {
+            transform: scale(0.95);
+        }
+        
+        .sidebar-nav {
+            padding: 24px 0;
+            flex: 1;
+        }
+        
+        .nav-list {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 4px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 24px;
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-blue);
+        }
+        
+        .nav-link.active {
+            background-color: var(--primary-light);
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        
+        .hero-highlight {
+            color: var(--primary-blue);
+        }
+        
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+        
+        /* Category Filter */
+        .category-filter {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 16px 0 32px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+        
+        .category-filter::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-btn {
+            padding: 12px 24px;
+            background-color: var(--app-white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            color: var(--text-gray);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 15px;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        /* Products Grid */
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title i {
+            color: var(--primary-blue);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        
+        /* Product Card */
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .product-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary-light), #f0f9ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .product-image img {
+            max-height: 140px;
+            width: auto;
+            transition: var(--transition-normal);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-brand {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .product-model {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+        
+        .product-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .spec-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-light);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 12px;
+        }
+        
+        .spec-text {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+        
+        .product-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .price-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .product-condition {
+            font-size: 13px;
+            padding: 6px 12px;
+            background-color: var(--primary-light);
+            color: var(--primary-blue);
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 15px;
+            width: 100%;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .whatsapp-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Offers Section */
+        .offers-section {
+            margin-bottom: 60px;
+        }
+        
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .offer-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            transition: var(--transition-normal);
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+        
+        .offer-icon {
+            width: 56px;
+            height: 56px;
+            background-color: var(--primary-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .offer-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        
+        .offer-description {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            margin-bottom: 60px;
+        }
+        
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .contact-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            transition: var(--transition-normal);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+        
+        .contact-icon-large {
+            width: 64px;
+            height: 64px;
+            background-color: var(--primary-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+        
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        
+        .contact-detail {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        .app-footer {
+            background-color: var(--app-white);
+            border-top: 1px solid var(--border-light);
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .products-grid, .offers-grid, .contact-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .main-content {
+                padding: 16px;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .products-grid, .offers-grid, .contact-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .products-grid, .offers-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Animation Classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .mb-40 {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div>
+                    <div class="brand-name">MG Store</div>
+                    <div class="brand-tagline">IMPORTED LAPTOPS</div>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+        </header>
+        
+        <!-- Sidebar Navigation -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div>
+                        <div class="brand-name">MG Store</div>
+                        <div class="brand-tagline">IMPORTED LAPTOPS</div>
+                    </div>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active" data-section="home">
+                            <div class="nav-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#hp" class="nav-link" data-section="hp">
+                            <div class="nav-icon">
+                                <i class="fab fa-hp"></i>
+                            </div>
+                            <span>HP ZBook</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#dell" class="nav-link" data-section="dell">
+                            <div class="nav-icon">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <span>Dell Precision</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#offers" class="nav-link" data-section="offers">
+                            <div class="nav-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>Offers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link" data-section="contact">
+                            <div class="nav-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <span>Contact</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <span>+20 102 032 1558</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <span>WhatsApp Available</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <span>Cairo, Egypt</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section" id="home">
+                <h1 class="hero-title fade-in">Premium <span class="hero-highlight">Imported Laptops</span> for Professionals</h1>
+                <p class="hero-subtitle fade-in">Discover high-performance HP ZBook and Dell Precision workstations with top-tier specifications, imported directly for the Egyptian market.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-item fade-in">
+                        <span class="stat-value">250+</span>
+                        <span class="stat-label">Laptops Sold</span>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <span class="stat-value">2 Years</span>
+                        <span class="stat-label">Warranty</span>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <span class="stat-value">98%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Category Filter -->
+            <div class="category-filter">
+                <button class="filter-btn active" data-filter="all">All Products</button>
+                <button class="filter-btn" data-filter="hp">HP ZBook</button>
+                <button class="filter-btn" data-filter="dell">Dell Precision</button>
+                <button class="filter-btn" data-filter="new">New Arrivals</button>
+                <button class="filter-btn" data-filter="like-new">Like New</button>
+            </div>
+            
+            <!-- HP ZBook Section -->
+            <section id="hp" class="mb-40">
+                <h2 class="section-title">
+                    <i class="fab fa-hp"></i>
+                    HP ZBook Workstations
+                </h2>
+                
+                <div class="products-grid" id="hp-products">
+                    <!-- HP products will be populated by JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Dell Precision Section -->
+            <section id="dell" class="mb-40">
+                <h2 class="section-title">
+                    <i class="fas fa-desktop"></i>
+                    Dell Precision Workstations
+                </h2>
+                
+                <div class="products-grid" id="dell-products">
+                    <!-- Dell products will be populated by JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Offers Section -->
+            <section id="offers" class="offers-section">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Special Offers
+                </h2>
+                
+                <div class="offers-grid">
+                    <div class="offer-card fade-in">
+                        <div class="offer-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="offer-title">Extended Warranty</h3>
+                        <p class="offer-description">All imported laptops come with a comprehensive 2-year warranty covering parts and labor. We provide local support for all our products.</p>
+                    </div>
+                    
+                    <div class="offer-card fade-in">
+                        <div class="offer-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3 class="offer-title">Free Shipping</h3>
+                        <p class="offer-description">Free delivery to all major cities in Egypt. Cairo and Giza deliveries within 24 hours. Secure packaging and insurance included.</p>
+                    </div>
+                    
+                    <div class="offer-card fade-in">
+                        <div class="offer-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3 class="offer-title">Flexible Payment</h3>
+                        <p class="offer-description">Pay in installments up to 24 months through our partner banks. Cash on delivery available for Cairo and Alexandria.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section">
+                <h2 class="section-title">
+                    <i class="fas fa-phone-alt"></i>
+                    Contact Us
+                </h2>
+                
+                <div class="contact-cards">
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon-large">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3 class="contact-title">WhatsApp</h3>
+                        <p class="contact-detail">+20 102 032 1558</p>
+                        <a href="https://wa.me/201020321558" class="contact-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Chat Now
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon-large">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="contact-title">Phone Call</h3>
+                        <p class="contact-detail">+20 102 032 1558</p>
+                        <a href="tel:+201020321558" class="contact-btn">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card fade-in">
+                        <div class="contact-icon-large">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="contact-title">Location</h3>
+                        <p class="contact-detail">Cairo, Egypt</p>
+                        <a href="#" class="contact-btn">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>EliteTech Pro</h3>
+                        <p>Specializing in high-performance imported laptops for professionals, businesses, and creative individuals across Egypt.</p>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#hp">HP ZBook</a></li>
+                            <li><a href="#dell">Dell Precision</a></li>
+                            <li><a href="#offers">Special Offers</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Contact Info</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-phone"></i> +20 102 032 1558</li>
+                            <li><i class="fab fa-whatsapp"></i> WhatsApp Available</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2023 EliteTech Pro. All rights reserved. Prices are in Egyptian Pounds (EGP).
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                brand: "HP",
+                model: "ZBook Fury 17 G8",
+                cpu: "Intel Xeon W-11955M (8 cores, 5.0 GHz)",
+                ram: "64GB DDR4 3200MHz",
+                storage: "2TB NVMe SSD",
+                gpu: "NVIDIA RTX A5000 16GB",
+                condition: "Imported",
+                price: 125000,
+                category: "hp",
+                isNew: true
+            },
+            {
+                id: 2,
+                brand: "HP",
+                model: "ZBook Studio G8",
+                cpu: "Intel Core i9-11950H (8 cores, 5.0 GHz)",
+                ram: "32GB DDR4 3200MHz",
+                storage: "1TB NVMe SSD",
+                gpu: "NVIDIA RTX 3070 8GB",
+                condition: "Like New",
+                price: 85000,
+                category: "hp",
+                isNew: false
+            },
+            {
+                id: 3,
+                brand: "HP",
+                model: "ZBook Power G8",
+                cpu: "Intel Core i7-11800H (8 cores, 4.6 GHz)",
+                ram: "16GB DDR4 3200MHz",
+                storage: "512GB NVMe SSD",
+                gpu: "NVIDIA T600 4GB",
+                condition: "Imported",
+                price: 55000,
+                category: "hp",
+                isNew: true
+            },
+            {
+                id: 4,
+                brand: "HP",
+                model: "ZBook Firefly 14 G8",
+                cpu: "Intel Core i7-1185G7 (4 cores, 4.8 GHz)",
+                ram: "16GB DDR4 3200MHz",
+                storage: "512GB NVMe SSD",
+                gpu: "NVIDIA T500 4GB",
+                condition: "Imported",
+                price: 48000,
+                category: "hp",
+                isNew: false
+            },
+            {
+                id: 5,
+                brand: "Dell",
+                model: "Precision 7760 Mobile Workstation",
+                cpu: "Intel Core i9-11950H (8 cores, 5.0 GHz)",
+                ram: "32GB DDR4 3200MHz",
+                storage: "1TB NVMe SSD",
+                gpu: "NVIDIA RTX A4000 8GB",
+                condition: "Like New",
+                price: 95000,
+                category: "dell",
+                isNew: false
+            },
+            {
+                id: 6,
+                brand: "Dell",
+                model: "Precision 7560 Mobile Workstation",
+                cpu: "Intel Core i7-11800H (8 cores, 4.6 GHz)",
+                ram: "16GB DDR4 3200MHz",
+                storage: "512GB NVMe SSD",
+                gpu: "NVIDIA T1200 4GB",
+                condition: "Imported",
+                price: 65000,
+                category: "dell",
+                isNew: true
+            },
+            {
+                id: 7,
+                brand: "Dell",
+                model: "Precision 5560 Mobile Workstation",
+                cpu: "Intel Core i7-11850H (8 cores, 4.8 GHz)",
+                ram: "32GB DDR4 3200MHz",
+                storage: "1TB NVMe SSD",
+                gpu: "NVIDIA RTX A2000 4GB",
+                condition: "Imported",
+                price: 78000,
+                category: "dell",
+                isNew: true
+            },
+            {
+                id: 8,
+                brand: "Dell",
+                model: "Precision 3460 Compact Workstation",
+                cpu: "Intel Core i7-11700 (8 cores, 4.9 GHz)",
+                ram: "16GB DDR4 3200MHz",
+                storage: "512GB NVMe SSD",
+                gpu: "NVIDIA T400 4GB",
+                condition: "Like New",
+                price: 52000,
+                category: "dell",
+                isNew: false
+            }
+        ];
+
+        // DOM Elements
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const sidebarClose = document.getElementById('sidebarClose');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const hpProductsContainer = document.getElementById('hp-products');
+        const dellProductsContainer = document.getElementById('dell-products');
+        
+        // WhatsApp phone number
+        const whatsappNumber = "201020321558";
+
+        // Format price to EGP
+        function formatPrice(price) {
+            return new Intl.NumberFormat('en-EG', {
+                style: 'currency',
+                currency: 'EGP',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+
+        // Generate product card HTML
+        function createProductCard(product) {
+            const badge = product.isNew ? '<div class="product-badge">New</div>' : '';
+            
+            return `
+                <div class="product-card fade-in" data-category="${product.category}" data-condition="${product.condition.toLowerCase()}">
+                    ${badge}
+                    <div class="product-image">
+                        <img src="https://cdn-icons-png.flaticon.com/512/882/${product.brand === 'HP' ? '882747' : '882752'}.png" alt="${product.brand} ${product.model}">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">${product.brand}</div>
+                        <h3 class="product-model">${product.model}</h3>
+                        
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <div class="spec-icon">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <div class="spec-text">${product.cpu}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">
+                                    <i class="fas fa-memory"></i>
+                                </div>
+                                <div class="spec-text">${product.ram}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">
+                                    <i class="fas fa-hdd"></i>
+                                </div>
+                                <div class="spec-text">${product.storage}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-icon">
+                                    <i class="fas fa-tv"></i>
+                                </div>
+                                <div class="spec-text">${product.gpu}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-footer">
+                            <div class="price-container">
+                                <div class="product-price">${formatPrice(product.price)}</div>
+                                <div class="product-condition">${product.condition}</div>
+                            </div>
+                            
+                            <button class="whatsapp-btn" data-product="${product.model}">
+                                <i class="fab fa-whatsapp"></i>
+                                Contact on WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render products by brand
+        function renderProducts() {
+            hpProductsContainer.innerHTML = '';
+            dellProductsContainer.innerHTML = '';
+            
+            const hpProducts = products.filter(p => p.category === 'hp');
+            const dellProducts = products.filter(p => p.category === 'dell');
+            
+            hpProducts.forEach(product => {
+                hpProductsContainer.innerHTML += createProductCard(product);
+            });
+            
+            dellProducts.forEach(product => {
+                dellProductsContainer.innerHTML += createProductCard(product);
+            });
+            
+            // Add event listeners to WhatsApp buttons
+            document.querySelectorAll('.whatsapp-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productModel = this.getAttribute('data-product');
+                    const message = `Hello! I'm interested in the ${productModel}. Can you provide more details?`;
+                    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+                    window.open(url, '_blank');
+                });
+            });
+        }
+
+        // Filter products
+        function filterProducts(filter) {
+            const allCards = document.querySelectorAll('.product-card');
+            
+            allCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const condition = card.getAttribute('data-condition');
+                
+                if (filter === 'all') {
+                    card.style.display = 'flex';
+                } else if (filter === 'hp' && category === 'hp') {
+                    card.style.display = 'flex';
+                } else if (filter === 'dell' && category === 'dell') {
+                    card.style.display = 'flex';
+                } else if (filter === 'new' && card.querySelector('.product-badge')) {
+                    card.style.display = 'flex';
+                } else if (filter === 'like-new' && condition === 'like new') {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        // Close sidebar
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Update active nav link
+        function setActiveNavLink(sectionId) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === sectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const headerHeight = document.querySelector('.app-header').offsetHeight;
+                const offsetTop = section.offsetTop - headerHeight - 20;
+                
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+                
+                setActiveNavLink(sectionId);
+            }
+        }
+
+        // Event Listeners
+        menuToggle.addEventListener('click', toggleSidebar);
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        // Navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                scrollToSection(sectionId);
+                closeSidebar();
+            });
+        });
+
+        // Filter buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                filterProducts(filter);
+                
+                // Scroll to products section
+                if (filter === 'hp' || filter === 'dell') {
+                    scrollToSection(filter);
+                } else {
+                    scrollToSection('hp');
+                }
+            });
+        });
+
+        // Scroll spy for active nav link
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    setActiveNavLink(sectionId);
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            
+            // Add fade-in animation to elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Prevent default behavior for anchor links
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', e => e.preventDefault());
+        });
+    </script>
+</body>
+</html>
